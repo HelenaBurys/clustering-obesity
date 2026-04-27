@@ -5,7 +5,6 @@ import pandas as pd
 metadata = pickle.load(open('metadata_obesity.pkl', 'rb'))
 todas_colunas = metadata['colunas_numericas'] + metadata['colunas_onehot']
 
-# O pandas tem um metodo chamado concat()
 paciente_normalizado = pd.DataFrame(columns=todas_colunas)
 
 # No sistema final, esses dados devem ser recebidos 
@@ -29,7 +28,6 @@ novo_paciente_num = pd.DataFrame(novo_paciente_num, columns=cols_num)
 # Aplicar one-hot encoding nas colunas categóricas
 cols_cat = metadata['colunas_categoricas']
 novo_paciente_cat = pd.get_dummies(novo_paciente[cols_cat], prefix_sep='_', dtype=int)
-
 # Juntar numéricas e categóricas normalizadas
 novo_paciente_norm = novo_paciente_num.join(novo_paciente_cat, how='left')
 

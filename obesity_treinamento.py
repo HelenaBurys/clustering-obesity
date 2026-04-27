@@ -41,7 +41,7 @@ print("Dados normalizados - Shape:", dados_norm.shape)
 print(dados_norm.head())
 # Hiperparametrizar antes do treinamento 
 distorcoes = []
-k_range = range(1, 15) 
+k_range = range(1, 500) 
 
 for i in k_range:
     # treinamento
